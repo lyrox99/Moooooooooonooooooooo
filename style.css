@@ -1,0 +1,109 @@
+* { box-sizing: border-box; margin:0; padding:0; }
+html, body { height: 100%; }
+body {
+  font-family: 'Vazirmatn', sans-serif;
+  background: radial-gradient(circle at 50% 0%, #1b1042 0%, #0a0518 70%);
+  color: #fff;
+  overflow: hidden;
+}
+#menuScreenOuter {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+}
+.wrap { width: 100%; max-width: 480px; }
+h1 {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  background: linear-gradient(90deg,#ffd76a,#ff7ab8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.sub { text-align:center; color:#bbb; margin-bottom: 28px; font-size: 14px;}
+.grid { display: flex; flex-direction: column; gap: 16px; }
+.card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 18px;
+  padding: 16px 18px;
+  text-decoration: none;
+  color: #fff;
+  cursor: pointer;
+  transition: transform .15s, background .15s;
+}
+.card:active { transform: scale(0.97); }
+.emoji { font-size: 36px; flex-shrink:0; }
+.info { flex: 1; }
+.name { font-size: 17px; font-weight: 700; margin-bottom: 4px; }
+.badge {
+  display:inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 99px;
+}
+.online { background: rgba(70,220,130,0.18); color: #5be08a; border: 1px solid rgba(91,224,138,0.4); }
+.offline { background: rgba(255,255,255,0.08); color: #aaa; border: 1px solid rgba(255,255,255,0.15); }
+
+#gameView {
+  position: fixed;
+  inset: 0;
+  display: none;
+  background: #000;
+  z-index: 50;
+}
+#gameView.active { display: block; }
+#gameFrame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+#backBtn {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  right: 10px;
+  z-index: 60;
+  background: rgba(20,20,30,0.75);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-family: 'Vazirmatn', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition: opacity .25s ease, transform .25s ease;
+}
+#backBtn.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+#loadingNote {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: #0a0518;
+  color: #ccc;
+  font-size: 14px;
+  z-index: 55;
+}
+#loadingNote.active { display: flex; }

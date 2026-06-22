@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>مرکز بازی‌ها</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="menuScreenOuter">
+  <div class="wrap">
+    <h1>🎮 مرکز بازی‌ها</h1>
+    <div class="sub">یکی از بازی‌ها رو انتخاب کن</div>
+    <div class="grid">
+      <div class="card" onclick="openGame('kharpalang')">
+        <div class="emoji">🐆🚀</div>
+        <div class="info">
+          <div class="name">خرپلنگ فضایی</div>
+          <span class="badge online">آنلاین (دونفره)</span>
+        </div>
+      </div>
+      <div class="card" onclick="openGame('negin')">
+        <div class="emoji">💎</div>
+        <div class="info">
+          <div class="name">نگین کوچولو</div>
+          <span class="badge offline">آفلاین</span>
+        </div>
+      </div>
+      <div class="card" onclick="openGame('ombolbanin')">
+        <div class="emoji">🕌</div>
+        <div class="info">
+          <div class="name">ام‌البنین مقدس</div>
+          <span class="badge offline">آفلاین</span>
+        </div>
+      </div>
+      <div class="card" onclick="openGame('panda')">
+        <div class="emoji">🐼</div>
+        <div class="info">
+          <div class="name">پاندای زیتون‌دزد</div>
+          <span class="badge offline">آفلاین</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="gameView">
+  <iframe id="gameFrame"></iframe>
+</div>
+<div id="loadingNote">در حال بارگذاری بازی...</div>
+<button id="backBtn" onclick="closeGame()">⬅ بازگشت به منو</button>
+
+<script src="script.js"></script>
+</body>
+</html>
